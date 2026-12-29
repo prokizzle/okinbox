@@ -1,38 +1,47 @@
-# electron-quick-start
+# OkInbox
 
-**Clone and run for a quick way to see an Electron in action.**
+A small desktop app from 2016–2017 for clearing out an OkCupid inbox in bulk. It wraps the OkCupid website in an Electron window, counts the kinds of messages that pile up, and deletes a whole kind with one click.
 
-This is a minimal Electron application based on the [Quick Start Guide](http://electron.atom.io/docs/latest/tutorial/quick-start) within the Electron documentation.
+> **Archived and no longer working.** OkCupid has changed its site many times since 2017. OkInbox finds messages by the old page's CSS classes and placeholder image, so it doesn't work against the current site. The code is here for reference.
 
-**Use this app along with the [Electron API Demos](http://electron.atom.io/#get-started) app for API code examples to help you get started.**
+## What it did
 
-A basic Electron application needs just these files:
+You logged in to OkCupid inside the app. A panel beside the site showed counts for four kinds of message, each with a **Delete All** button and an **Auto-delete** switch:
 
-- `package.json` - Points to the app's main file and lists its details and dependencies.
-- `main.js` - Starts the app and creates a browser window to render HTML. This is the app's **main process**.
-- `index.html` - A web page to render. This is the app's **renderer process**.
+| Kind | How it was recognized |
+|---|---|
+| No photos | The sender's thumbnail was OkCupid's placeholder image |
+| Match notices | The preview line said "it's a match" |
+| Weak openers | The preview line contained "hi", "hey", "what's up" or a similar greeting |
+| Replied to | Threads OkCupid marked as replied to |
 
-You can learn more about each of these components within the [Quick Start Guide](http://electron.atom.io/docs/latest/tutorial/quick-start).
+With Auto-delete on, the app deleted that kind again whenever new messages of it arrived. Deletions were spaced a second apart, through OkCupid's own delete links.
 
-## To Use
+A command bar added **Load More**, **Refresh**, **Next Message** (open the next unreplied thread) and **Not Interested** (hide or pass on the open profile). The app also kept the inbox loaded by scrolling and reloading the page on a timer.
 
-To clone and run this repository you'll need [Git](https://git-scm.com) and [Node.js](https://nodejs.org/en/download/) (which comes with [npm](http://npmjs.com)) installed on your computer. From your command line:
+## How it worked
+
+- `main.js` starts Electron and opens `index.html`.
+- `src/components/` is the React UI (written with `React.createClass`), compiled by Babel into `lib/`.
+- `src/scripts/inject.js` runs inside the OkCupid page through a `<webview>` preload. It reads the inbox, sends counts to the UI over Electron IPC, and clicks delete links when told to.
+
+## Running it
+
+It needs a 2017-era toolchain (Electron 1.4, Babel 6), and it won't work against today's OkCupid site.
 
 ```bash
-# Clone this repository
-git clone https://github.com/electron/electron-quick-start
-# Go into the repository
-cd electron-quick-start
-# Install dependencies and run the app
-npm install && npm start
+npm install
+npm run build   # compile src/ into lib/
+npm start
 ```
 
-Learn more about Electron and its API in the [documentation](http://electron.atom.io/docs/latest).
+## Known limits
 
-## Other Example Apps
+- **Weak openers matched loosely:** a preview counted if it merely *contained* a greeting, so "hi" also matched words like "this". Use Delete All on that kind with care.
+- **No undo:** deleted messages were gone from OkCupid.
+- **Unofficial:** it automated the website. OkCupid never offered an API for this.
+- `package.json` still carries the name and metadata of the Electron quick-start it was built from.
 
-For more example apps, see the
-[list of boilerplates](http://electron.atom.io/community/#boilerplates)
-created by the awesome electron community.
+## License
 
-#### License [CC0 1.0 (Public Domain)](LICENSE.md)
+The repository's `LICENSE.md` is the CC0 1.0 dedication that came with the Electron quick-start template.
