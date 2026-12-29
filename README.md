@@ -2,7 +2,7 @@
 
 A small desktop app from 2016–2017 for clearing out an OkCupid inbox in bulk. It wraps the OkCupid website in an Electron window, counts the kinds of messages that pile up, and deletes a whole kind with one click.
 
-> **Archived and no longer working.** OkCupid has changed its site many times since 2017. OkInbox finds messages by the old page's CSS classes and placeholder image, so it doesn't work against the current site. The code is here for reference.
+> **No longer working.** OkCupid has changed its site many times since 2017. OkInbox finds messages by the old page's CSS classes and placeholder image, so it doesn't work against the current site. The code is here for reference.
 
 ## What it did
 
